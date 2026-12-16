@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API docs — aiwashing.dev</title>
+<meta name="description" content="Wash a toaster from your terminal. Copy curl examples, explore JSON endpoints and find out what our enterprise plan buys you.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/ui.js"></script>
+</head>
+<body class="docs">
+<header>
+  <a class="brand" href="/"><i class="mark"></i>aiwashing.dev</a>
+  <a href="/">← Generator</a>
+  <button id="theme" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></svg>
+    <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  </button>
+</header>
+<main>
+  <p class="kicker">API documentation · v1</p>
+  <h1>AI Washing as a Service</h1>
+  <p class="intro">Enterprise-grade bullshit. Now available programmatically.<br>No authentication. No API keys. No GPUs. No intelligence.</p>
+  <nav aria-label="On this page">
+    <a href="#start">Quick start</a><a href="#endpoints">Endpoints</a><a href="#examples">Examples</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/webjuantwo/aiwashing.dev">GitHub ↗</a>
+  </nav>
+  <section id="start">
+    <h2>Quick start</h2>
+    <p>Click a command to copy it. Paste it into a terminal to meet a random innovation.</p>
+    <button class="command"><code>curl https://aiwashing.dev</code></button>
+    <pre>AI-Powered Umbrella
+Predicts rainfall with 100% accuracy after the first drop hits your forehead.
+Actually: You got wet.</pre>
+    <h3>Wash your own product</h3>
+    <p>Replace <code>toaster</code> with a product name or catalog ID. Names are case-insensitive, up to 55 characters. URL-encode spaces as <code>%20</code>.</p>
+    <button class="command"><code>curl https://aiwashing.dev/wash/toaster</code></button>
+    <button class="command"><code>curl https://aiwashing.dev/wash/Garden%20hose</code></button>
+    <p>Unknown products get a random pitch. For a repeatable result, pin a template with <code>?template=</code>. Use <code>agent</code>, <code>manual</code>, <code>pricing</code> or <code>sticker</code>. The homepage command does this for you.</p>
+    <button class="command"><code>curl 'https://aiwashing.dev/wash/Garden%20hose?template=agent'</code></button>
+    <h3>JSON</h3>
+    <p>For enterprise customers who require curly brackets. Send the same header to <code>/</code> for a random JSON response.</p>
+    <button class="command"><code>curl -H 'Accept: application/json' https://aiwashing.dev/wash/toaster</code></button>
+    <pre>{
+  "id": "toaster",
+  "product": "Toaster",
+  "pitch": "Learns exactly how you like your toast and remembers your preference indefinitely.",
+  "reality": "The dial stays where you left it."
+}</pre>
+  </section>
+  <section id="endpoints">
+    <h2>Endpoints</h2>
+    <p>All endpoints use <code>GET</code>. Add <code>/v1</code> before any API path for the exact same features, now with a version number.</p>
+    <table>
+      <thead><tr><th>Path</th><th>Format</th><th>What you get</th></tr></thead>
+      <tbody>
+        <tr><td>/</td><td>Text or JSON</td><td>A random joke, or the generator in a browser</td></tr>
+        <tr><td>/wash/<wbr>:product</td><td>Text or JSON</td><td>An industry disrupted on demand</td></tr>
+        <tr><td><a href="/random">/random</a></td><td>JSON</td><td>One startup idea</td></tr>
+        <tr><td><a href="/all">/all</a></td><td>JSON</td><td>Our entire intellectual property</td></tr>
+        <tr><td><a href="/models">/models</a></td><td>JSON</td><td>Fictional model lineup</td></tr>
+        <tr><td><a href="/status">/status</a></td><td>JSON</td><td>Fictional telemetry</td></tr>
+        <tr><td><a href="/health">/health</a></td><td>JSON</td><td>Real health check: <code>{"ok":true}</code></td></tr>
+        <tr><td><a href="/help">/help</a></td><td>Text</td><td>Terminal cheat sheet</td></tr>
+      </tbody>
+    </table>
+    <h3>Limits and errors</h3>
+    <p>60 requests per minute per IP per Cloudflare location. On <code>429</code>, wait 60 seconds before retrying. If you need more, you may be taking this website too seriously.</p>
+    <p>Errors are JSON. <code>400</code> means invalid product or template, <code>404</code> means unknown route, and <code>405</code> means unsupported method. API routes also support <code>HEAD</code> and <code>OPTIONS</code>.</p>
+  </section>
+  <section id="examples">
+    <h2>More examples</h2>
+    <h3>Disrupt stationery. Reinvent hydration.</h3>
+    <button class="command"><code>curl https://aiwashing.dev/wash/pencil</code></button>
+    <button class="command"><code>curl https://aiwashing.dev/v1/wash/water-bottle</code></button>
+    <h3>Generate a startup idea or download the training set</h3>
+    <p>These two examples use <code>jq</code> to pretty-print the JSON.</p>
+    <button class="command"><code>curl -sS https://aiwashing.dev/random | jq</code></button>
+    <button class="command"><code>curl -sS https://aiwashing.dev/all | jq</code></button>
+    <h3>Investigate our claims</h3>
+    <button class="command"><code>curl https://aiwashing.dev/models</code></button>
+    <button class="command"><code>curl https://aiwashing.dev/status</code></button>
+    <button class="command"><code>curl https://aiwashing.dev/health</code></button>
+    <button class="command"><code>curl https://aiwashing.dev/help</code></button>
+    <h3>Start every shell with a pitch</h3>
+    <p>Optional: add this line to <code>~/.bashrc</code> or <code>~/.zshrc</code>. Each interactive shell will make one request, with a two-second timeout.</p>
+    <button class="command"><code>curl -fsS --max-time 2 https://aiwashing.dev</code></button>
+  </section>
+  <section id="pricing">
+    <h2>Pricing</h2>
+    <table>
+      <thead><tr><th>Plan</th><th>Monthly</th><th>Features</th></tr></thead>
+      <tbody>
+        <tr><td>Free</td><td>$0</td><td>Everything</td></tr>
+        <tr><td>Pro</td><td>$0</td><td>Everything, but professionally</td></tr>
+        <tr><td>Enterprise</td><td>$0</td><td>Everything, but in a meeting</td></tr>
+      </tbody>
+    </table>
+    <h3>Technical specifications</h3>
+    <pre>Model:           Math.random()
+Architecture:    If statements
+Parameters:      A few
+GPU requirement: None
+Training data:   Things we made up
+Hallucinations:  By design
+Intelligence:    Pending</pre>
+  </section>
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <h3>Does this actually use artificial intelligence?</h3><p>No. That’s the point.</p>
+    <h3>Can I use this in production?</h3><p>You can. Whether you should is a separate question.</p>
+    <h3>Can I self-host it?</h3><p>Yes. <a href="https://github.com/webjuantwo/aiwashing.dev">Get the code on GitHub</a>.</p>
+    <h3>Is there an enterprise SLA?</h3><p>We promise to be just as disappointed as you are when it goes down.</p>
+  </section>
+  <div id="status" role="status"></div>
+</main>
+<footer><a href="/">← Back to the generator</a> · <a href="/help">Terminal help</a></footer>
+<dialog id="manual"><b>Copy manually</b><textarea aria-label="Text to copy" readonly></textarea><form method="dialog"><button class="action">Done</button></form></dialog>
+</body>
+</html>

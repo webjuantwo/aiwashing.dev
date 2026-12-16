@@ -30,17 +30,35 @@ export function formatJoke({product, pitch, reality}) {
   return `AI-Powered ${product}\n${pitch}\nActually: ${reality}`;
 }
 
+function isCustom(joke) {
+  return templates.some(t => t.id === joke.id);
+}
+
+export function curlCommand(joke) {
+  const base = 'https://aiwashing.dev/wash';
+  if (!isCustom(joke)) return `curl ${base}/${joke.id}`;
+  // Quote the URL for the shell, including apostrophes in the product itself.
+  const name = encodeURIComponent(joke.product).replaceAll("'", '%27');
+  // A path consisting of . or .. would be normalized away by URL parsers.
+  const path = name === '.' || name === '..' ? `?product=${name}&` : `/${name}?`;
+  return `curl '${base}${path}template=${joke.id}'`;
+}
+
 export function shareHash(joke) {
   const params = new URLSearchParams({j: joke.id});
-  if (templates.some(t => t.id === joke.id)) params.set('item', joke.product);
+  if (isCustom(joke)) params.set('item', joke.product);
   return '#' + params;
 }
 
 export function sharedJoke(hash) {
   const params = new URLSearchParams(hash.slice(1));
   const id = params.get('j');
+  return jokes.find(j => j.id === id) ?? withTemplate(id, params.get('item'));
+}
+
+export function withTemplate(id, input) {
   const template = templates.find(t => t.id === id);
-  if (!template) return jokes.find(j => j.id === id);
-  const product = cleanProduct(params.get('item'));
+  if (!template) return null;
+  const product = cleanProduct(input);
   return product ? { ...template, product } : null;
 }

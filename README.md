@@ -1,9 +1,53 @@
 # aiwashing.dev
 
-[aiwashing.dev](https://aiwashing.dev/) — Same product. Bigger claims. Absolutely no new features.
+**AI Washing as a Service.** Same product. Bigger claims. Absolutely no new features.
 
-Spin Cycle is served from `public/`. The page and Cloudflare Worker
-share the same joke catalog and generator. No AI, database or keys are needed.
+```sh
+curl https://aiwashing.dev
+```
+
+[Website](https://aiwashing.dev/) · [API documentation](https://aiwashing.dev/docs) · [Terminal help](https://aiwashing.dev/help)
+
+[![AI-Powered Toaster and its copyable curl command](assets/aiwashing-dev.png)](https://aiwashing.dev/#j=toaster)
+
+Spin Cycle is served from `public/`. The page and Cloudflare Worker share the
+same joke catalog and generator. No AI, database or keys are needed.
+
+## API
+
+```sh
+curl https://aiwashing.dev/help
+curl https://aiwashing.dev/wash/toaster
+curl 'https://aiwashing.dev/wash/Garden%20hose?template=agent'
+curl -H 'Accept: application/json' https://aiwashing.dev/v1/wash/toaster
+```
+
+Click the command below any joke to copy it. Custom commands pin a template so
+the terminal gets the same punchline. Without `?template=`, unfamiliar products
+get a random pitch. Use `/v1` before any API path for the versioned alias.
+
+| GET | Response |
+| --- | --- |
+| `/` | Random joke as text, or the generator for browsers |
+| `/wash/:product` | Wash a product by name or ID |
+| `/random`, `/all` | A random joke or the entire catalog as JSON |
+| `/models`, `/status` | Fictional models and operational statistics |
+| `/health` | Actual health check, `{"ok":true}` |
+| `/help`, `/docs` | Terminal help and browser documentation |
+
+The API limit is 60 requests per minute per IP per Cloudflare location. A `429`
+means retry later. The page generates jokes in the browser, without API calls.
+Shared links put the ID and any custom name in a URL fragment. Anyone with that
+link can read the name. Running a curl command sends the product to the server.
+
+### Optional shell greeting
+
+Want a new pitch in each interactive terminal? Add this line to `~/.bashrc` or
+`~/.zshrc`. It makes one request per shell and waits at most two seconds.
+
+```sh
+curl -fsS --max-time 2 https://aiwashing.dev
+```
 
 ## Add a joke
 
@@ -43,23 +87,8 @@ The loopback server watches the API and catalog for changes. Refresh the browser
 for page edits. Use `PORT=8788 npm run dev` to change ports. The server runs the
 Worker handler with a local assets adapter, not Cloudflare's rate limiter.
 
-## API
-
-```sh
-curl http://127.0.0.1:8787/                       # random joke, plain text
-curl http://127.0.0.1:8787/wash/toaster          # known product
-curl http://127.0.0.1:8787/wash/Garden%20hose    # custom product
-curl -H 'Accept: application/json' http://127.0.0.1:8787/wash/toaster
-```
-
-`/` serves the page for `Accept: text/html`. `/random` returns a JSON joke,
-`/all` lists the catalog, and `/health` returns `{"ok":true}`. Use HTTPS with
-`aiwashing.dev` in place of the local origin after deployment. API requests have
-a Cloudflare limit of 60 per minute per IP per location. A 429 means retry later.
-
-The page generates jokes in the browser without calling the API. Copy link uses a
-URL fragment containing a stable ID and, for custom jokes, the entered product.
-Anyone with that link can read the product. Links to localhost only work locally.
+Open `http://127.0.0.1:8787/docs` for the local docs. The copy buttons use
+production HTTPS URLs; substitute `http://127.0.0.1:8787` to test local edits.
 
 ## Cloudflare Workers
 

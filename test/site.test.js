@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { jokes, templates } from '../public/jokes.js';
-import { wash, randomJoke, formatJoke, shareHash, sharedJoke } from '../public/wash.js';
+import { curlCommand, wash, randomJoke, formatJoke, shareHash, sharedJoke } from '../public/wash.js';
 import worker from '../src/worker.js';
 
 const get = (path, init, env = {}) => worker.fetch(new Request('https://aiwashing.dev' + path, init), env);
@@ -72,4 +72,59 @@ test('methods, health and rate limiting', async () => {
   const denied = await get('/random', {}, {RATE_LIMITER:{limit: () => ({success:false})}});
   assert.equal(denied.status, 429);
   assert.equal(denied.headers.get('retry-after'), '60');
+});
+
+test('terminal help, discovery headers and pipe-friendly responses', async () => {
+  const help = await get('/help');
+  assert.match(help.headers.get('content-type'), /^text\/plain/);
+  const text = await help.text();
+  for (const path of ['wash/', 'random', 'all', 'models', 'status', 'health', 'docs', 'help']) {
+    assert.ok(text.includes('https://aiwashing.dev/' + path), path);
+  }
+  for (const path of ['/', '/help', '/random', '/wash/toaster', '/missing']) {
+    const res = await get(path);
+    assert.equal(res.headers.get('link'), '<https://aiwashing.dev/docs>; rel="service-doc"');
+    assert.match(res.headers.get('access-control-expose-headers'), /Link/);
+    if (path !== '/help') assert.doesNotMatch(await res.text(), /https:\/\/aiwashing.dev\/docs/);
+  }
+});
+
+test('novelty routes and versioned API aliases keep health separate from satire', async () => {
+  for (const prefix of ['', '/v1']) {
+    const models = await (await get(prefix + '/models')).json();
+    assert.ok(models.models.includes('if-else-4o'));
+    const status = await (await get(prefix + '/status')).json();
+    assert.equal(status.intelligence, false);
+    assert.equal(status.gpu_utilization, '0%');
+    assert.deepEqual(await (await get(prefix + '/health')).json(), {ok:true});
+    assert.deepEqual(await (await get(prefix + '/all')).json(), jokes);
+    assert.match(await (await get(prefix + '/')).text(), /^AI-Powered /);
+    assert.match(await (await get(prefix + '/help')).text(), /Usage:/);
+    assert.equal((await get(prefix + '/random')).status, 200);
+    const json = await get(prefix + '/wash/toaster', {headers:{Accept:'application/json'}});
+    assert.deepEqual(await json.json(), wash('toaster'));
+  }
+  assert.equal((await get('/v10/status')).status, 404);
+  assert.equal((await get('/v1/v1/models')).status, 404);
+});
+
+test('copied commands preserve every catalog entry and quote custom URLs for the shell', async () => {
+  for (const joke of jokes) {
+    assert.equal(curlCommand(joke), `curl https://aiwashing.dev/wash/${joke.id}`);
+    const url = new URL(curlCommand(joke).slice(5));
+    assert.equal(await (await get(url.pathname)).text(), formatJoke(joke) + '\n');
+  }
+  for (const product of ["Ann's #2 & + $? 🚀", '$(text); * `hi`', 'a/b', '.', '..', 'toaster']) {
+    for (const template of templates) {
+      const joke = {...template, product};
+      const command = curlCommand(joke);
+      assert.match(command, /^curl 'https:\/\/aiwashing\.dev\/wash[^'\s]+'$/);
+      const url = new URL(command.slice(6,-1));
+      const res = await get(url.pathname + url.search, {headers:{Accept:'application/json'}});
+      assert.deepEqual(await res.json(), joke);
+    }
+  }
+  for (const path of ['/wash/a?template=unknown', '/wash/%20?template=agent', '/v1/wash/foo?template=']) {
+    assert.equal((await get(path)).status, 400);
+  }
 });

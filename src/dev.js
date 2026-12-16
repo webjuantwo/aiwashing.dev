@@ -5,6 +5,8 @@ import worker from './worker.js';
 
 const types = {
   '/': 'text/html',
+  '/docs': 'text/html',
+  '/ui.js': 'text/javascript',
   '/app.js': 'text/javascript',
   '/wash.js': 'text/javascript',
   '/jokes.js': 'text/javascript',
@@ -18,7 +20,7 @@ for (const [,key,value] of rules.matchAll(/^  ([\w-]+): (.+)$/gm)) headers.set(k
 
 async function asset(request) {
   const {pathname} = new URL(request.url);
-  const file = new URL(pathname.slice(1) || 'index.html', assets);
+  const file = new URL(pathname === '/docs' ? 'docs.html' : pathname.slice(1) || 'index.html', assets);
   const response = new Response(request.method === 'HEAD' ? null : await readFile(file), {headers});
   response.headers.set('Content-Type', types[pathname] + '; charset=utf-8');
   return response;

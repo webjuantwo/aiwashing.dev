@@ -1,17 +1,10 @@
-import { randomJoke, wash, formatJoke, sharedJoke, shareHash } from './wash.js';
+import { copy } from './ui.js';
+import { randomJoke, wash, formatJoke, sharedJoke, shareHash, curlCommand } from './wash.js';
 
 const $ = id => document.getElementById(id);
-const root = document.documentElement;
-const controls = document.querySelectorAll('#another, #copy, #share, #wash button');
+const controls = document.querySelectorAll('#another, #copy, #share, #wash button, .command');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
-let dark = matchMedia('(prefers-color-scheme: dark)').matches;
-try { dark = (localStorage.getItem('theme') ?? (dark ? 'dark' : 'light')) === 'dark'; } catch {}
-root.classList.toggle('dark', dark);
-$('theme').onclick = () => {
-  const enabled = root.classList.toggle('dark');
-  try { localStorage.setItem('theme', enabled ? 'dark' : 'light'); } catch {}
-};
 $('define').onclick = () => $('definition').showModal();
 $('custom').onclick = () => {
   $('wash').hidden = !$('wash').hidden;
@@ -22,6 +15,7 @@ $('custom').onclick = () => {
 let current;
 function render(joke) {
   current = joke;
+  $('curl').textContent = curlCommand(joke);
   $('product').textContent = joke.product;
   $('pitch').textContent = joke.pitch;
   $('reality').textContent = joke.reality;
@@ -60,16 +54,5 @@ $('wash').onsubmit = event => {
   generate(wash($('item').value, current.id));
 };
 
-async function copy(text, message) {
-  try {
-    await navigator.clipboard.writeText(text);
-    $('status').textContent = message;
-  } catch {
-    const field = $('manual').querySelector('textarea');
-    field.value = text;
-    $('manual').showModal();
-    field.select();
-  }
-}
 $('copy').onclick = () => copy(formatJoke(current), 'Joke copied.');
 $('share').onclick = () => copy(location.origin + '/' + shareHash(current), 'Link copied.');
