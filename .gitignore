@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+.dev.vars
+.env
+dist/
+.DS_Store
+
+# Local design discussion and mockups
+/notes.txt
+/answers.txt
+/preview/

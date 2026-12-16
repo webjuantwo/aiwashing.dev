@@ -1,0 +1,17 @@
+{
+  "name": "aiwashing-dev",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": false,
+  "routes": [{ "pattern": "aiwashing.dev", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"]
+  },
+  "ratelimits": [{
+    "name": "RATE_LIMITER",
+    "namespace_id": "1002",
+    "simple": { "limit": 60, "period": 60 }
+  }]
+}

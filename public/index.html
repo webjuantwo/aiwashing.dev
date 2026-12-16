@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aiwashing.dev — AI wash anything</title>
+<meta name="description" content="Give an ordinary product a wildly exaggerated AI pitch. No actual intelligence required.">
+<meta property="og:title" content="aiwashing.dev — AI wash anything">
+<meta property="og:description" content="Same product. Bigger claims. Absolutely no new features.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aiwashing.dev/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="brand"><i class="mark"></i>aiwashing.dev</div>
+  <button id="define">AI washing?</button>
+  <button id="theme" aria-label="Switch theme">
+    <svg viewBox="0 0 24 24" class="icon moon" aria-hidden="true"><path d="M21 14A9.5 9.5 0 0 1 10 3 9.5 9.5 0 1 0 21 14Z"/></svg>
+    <svg viewBox="0 0 24 24" class="icon sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+  </button>
+</header>
+<main>
+  <!-- A very small appliance with an inflated sense of its own importance -->
+  <svg class="mascot" viewBox="0 0 250 208" fill="none" aria-hidden="true">
+    <ellipse cx="123" cy="199" rx="84" ry="5" fill="currentColor" opacity=".18"/>
+    <g stroke="#211c18" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M99 153q6 20-24 27m67-27 15 28M74 75Q35 72 40 115m131-19q30 10 43-30" stroke-width="10"/>
+      <g fill="#fff9ea">
+        <path d="M86 173q-5-5-12-2l-14-4q-16-2-22 10t8 13l31 4q12 1 9-21Z"/>
+        <path d="M85 188q-26 0-45-8m33-11-5 7m-4-8-5 6" stroke-width="3"/>
+        <path d="M144 183q-1-8 14-10l21-4q18-3 21 16 2 12-15 12h-36q-7-1-5-14Z"/>
+        <path d="M145 191h54m-32-18 5 5m4-7 5 5" stroke-width="3"/>
+        <path d="M27 119q-5-11 14-12 11-1 12 9l6 13q2 9-9 8-4 10-12 6-8 3-12-5-8-3-4-14Z"/>
+        <path d="M38 143v-9m12 3-4-9m-20 10 2-7" stroke-width="3"/>
+        <path d="M194 58q-6-7 2-12l-6-24q0-10 9-7l12 23 8-25q7-9 12 1l-6 28q14 3 9 14-1 11-13 14l-2 6-17-4 1-6Z"/>
+        <path d="M197 46q18-5 20 4t-13 5q6 1 7 8m14-21-3 9q-1 7 7 7" stroke-width="3"/>
+      </g>
+      <g transform="rotate(-7 120 95)">
+        <path d="M62 36 80 25h97l11 7v108l-13 17H62Z" fill="#c9491a"/>
+        <rect x="59" y="35" width="116" height="125" rx="10" fill="#ff642a"/>
+        <path d="M60 66h114M175 43l11-10m-11 32 11-10" stroke-width="4"/>
+        <rect x="70" y="45" width="34" height="11" rx="3" fill="#fff9ea" stroke-width="3"/>
+        <circle cx="155" cy="51" r="8" fill="#fff9ea" stroke-width="3"/>
+        <path d="m155 51 3-4M123 51h1m9 0h1" stroke-width="4"/>
+        <circle cx="117" cy="113" r="39" fill="#fff9ea" stroke-width="4"/>
+        <circle cx="117" cy="113" r="30" fill="#211c18"/>
+        <g stroke="#fff9ea" stroke-width="4">
+          <path d="M106 102v7m19-7v7m-22 8q12 19 28 0"/>
+        </g>
+      </g>
+    </g>
+    <path fill="currentColor" d="M35 24Q36 42 54 44 36 46 35 64 33 46 16 44 33 42 35 24M202 108Q203 125 219 126 203 128 202 145 200 128 185 126 200 125 202 108M65 0Q65 11 76 12 66 13 65 24 64 13 54 12 64 11 65 0"/>
+    <path d="M7 82h14M3 96h10m208 1 10 4m-4-13h14" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <section aria-live="polite" aria-atomic="true">
+    <h1>AI-Powered <bdi id="product">Everything</bdi></h1>
+    <p id="pitch"></p>
+    <p id="truth"><b>Actually:</b> <span id="reality"></span></p>
+  </section>
+  <noscript>Enable JavaScript for the generator, or try <a href="/wash/toaster">/wash/toaster</a>.</noscript>
+  <div class="actions">
+    <button id="another" class="action primary"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10A9 9 0 0 0 5 6L3 9m0-6v6h6M3 14a9 9 0 0 0 16 4l2-3m0 6v-6h-6"/></svg>Generate another</button>
+    <button id="custom" class="action" aria-controls="wash" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg>Wash your own</button>
+  </div>
+  <form id="wash" hidden>
+    <input id="item" aria-label="Product name" maxlength="55" required pattern=".*\S.*" placeholder="e.g. Garden hose" autocomplete="off">
+    <button class="action primary">AI wash</button>
+  </form>
+  <div class="tools">
+    <button id="copy"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copy joke</button>
+    <button id="share"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 14 4-4M8 10l-3 3a4.3 4.3 0 0 0 6 6l3-3m2-2 3-3a4.3 4.3 0 0 0-6-6l-3 3"/></svg>Copy link</button>
+  </div>
+  <div id="status" role="status"></div>
+</main>
+<footer>No artificial intelligence was used in the making of this website. Just like most AI products.</footer>
+</div>
+<dialog id="definition" aria-labelledby="term">
+  <h2 id="term">AI washing <small>· noun</small></h2>
+  <p>Making a product sound smarter than it is by exaggerating how much AI it uses. Sometimes by 100%.</p>
+  <p><i>“We added AI to the toaster.”<br>“Where?”<br>“On the box.”</i></p>
+  <form method="dialog"><button class="action primary">Makes cents</button></form>
+</dialog>
+<dialog id="manual"><b>Copy manually</b><textarea aria-label="Text to copy" readonly></textarea><form method="dialog"><button class="action">Done</button></form></dialog>
+</body>
+</html>

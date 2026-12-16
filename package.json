@@ -1,0 +1,10 @@
+{
+  "name": "aiwashing-dev",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/dev.js",
+    "test": "node --test test/*.test.js",
+    "deploy": "npx wrangler@4 deploy"
+  }
+}
