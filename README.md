@@ -1,9 +1,8 @@
 # aiwashing.dev
 
-Same product. Bigger claims. Absolutely no new features.
+[aiwashing.dev](https://aiwashing.dev/) — Same product. Bigger claims. Absolutely no new features.
 
-Design D (Spin Cycle) is served from `public/`. The comparison mockups in
-`preview/` are separate and are not deployed. The page and Cloudflare Worker
+Spin Cycle is served from `public/`. The page and Cloudflare Worker
 share the same joke catalog and generator. No AI, database or keys are needed.
 
 ## Add a joke
@@ -64,10 +63,11 @@ Anyone with that link can read the product. Links to localhost only work locally
 
 ## Cloudflare Workers
 
-`wrangler.jsonc` configures `aiwashing.dev` as a custom domain, the assets binding
-and the API rate limiter. Review existing DNS records and the active Cloudflare
-account before deploying. Use a supported desktop or CI environment for Wrangler;
-its local runtime does not support Android/Termux.
+`wrangler.jsonc` routes `aiwashing.dev/*` to the `aiwashing-dev` Worker. The
+route needs a proxied apex DNS record. It leaves DNS and subdomains alone.
+Removing the route may expose the previous redirect at the origin. Use a
+supported desktop or CI environment for Wrangler; its local runtime does not
+support Android/Termux.
 
 ```sh
 npx wrangler@4 login
@@ -75,7 +75,7 @@ npx wrangler@4 deploy --dry-run
 npm run deploy
 ```
 
-Use Workers metrics for request totals (including the homepage). For page views,
-optionally enable Cloudflare Web Analytics automatic setup for the proxied domain
-in the dashboard. The page policy permits its beacon; no tracking snippet or token
-is included. Page views do not count individual client-side generations.
+Cloudflare automatically injects the Web Analytics beacon on the live page.
+Do not add a second snippet. Check Web Analytics for page views and Workers
+metrics for Worker requests, which include the homepage and API. Generating
+another joke happens locally and is not counted as a page view.

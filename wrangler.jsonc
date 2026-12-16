@@ -3,7 +3,7 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-05-15",
   "workers_dev": false,
-  "routes": [{ "pattern": "aiwashing.dev", "custom_domain": true }],
+  "routes": [{ "pattern": "aiwashing.dev/*", "zone_name": "aiwashing.dev" }],
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
