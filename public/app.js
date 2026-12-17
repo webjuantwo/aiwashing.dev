@@ -17,7 +17,7 @@ function render(joke) {
   current = joke;
   $('curl').textContent = curlCommand(joke);
   $('product').textContent = joke.product;
-  $('pitch').textContent = joke.pitch;
+  $('claim').textContent = joke.pitch;
   $('reality').textContent = joke.reality;
   $('status').textContent = '';
 }
