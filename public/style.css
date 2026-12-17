@@ -17,7 +17,7 @@ header {margin-block:0; font-size:14px; min-height:76px}
 .mark:after {content:''; position:absolute; inset:5px; border-radius:50%; border:3px solid #201c18; border-top-color:transparent; transform:rotate(-30deg)}
 #theme {font-size:18px; width:36px; height:36px}
 .dark .moon, :root:not(.dark) .sun {display:none}
-main {text-align:center; width:min(100% - 32px,1020px); margin:auto; padding:24px 0 38px}
+main {text-align:center; width:min(100% - 32px,1020px); margin:auto; padding:24px 0 4px}
 .mascot {display:block; width:clamp(150px,25svh,232px); height:auto; margin:0 auto 20px; overflow:visible}
 h1 {font-size:clamp(44px,6.5vw,90px); line-height:.99; margin:0 auto; letter-spacing:-.074em; font-weight:900; text-wrap:balance; overflow-wrap:anywhere}
 #pitch {font-size:clamp(18px,2vw,23px); line-height:1.4; max-width:49ch; margin:22px auto 12px; text-wrap:balance; letter-spacing:-.022em}
@@ -48,7 +48,7 @@ dialog textarea {width:100%; min-height:120px; font:14px/1.4 var(--mono); displa
   header {gap:9px; font-size:12px; min-height:60px; padding:12px 0}
   .brand {font-size:19px; gap:6px} .mark {width:20px; height:20px} .mark:after {inset:3px}
   #theme {width:30px}
-  main {padding:22px 0 10px}
+  main {padding-top:22px}
   .mascot {width:clamp(130px,21svh,176px)}
   h1 {font-size:clamp(36px,11.7vw,60px)}
   #pitch {margin-top:17px} #truth {font-size:13px}
@@ -62,23 +62,27 @@ dialog textarea {width:100%; min-height:120px; font:14px/1.4 var(--mono); displa
 /* Terminal preview and copyable examples */
 a {color:inherit; text-underline-offset:3px}
 a:hover {text-decoration-color:var(--pop); text-decoration-thickness:2px}
-.terminal {margin:6px auto 0; font-size:14px; color:var(--sub)}
-.terminal p {margin:0 0 8px}
-.terminal nav {margin-top:9px}
+.terminal-band {background:#e3eff0; text-align:center}
+.dark .terminal-band {background:#202c30}
+.waterline {display:block; width:100%; height:clamp(18px,3vw,34px); fill:var(--bg); stroke:color-mix(in srgb,var(--ink) 13%,transparent)}
+.terminal-band footer {text-wrap:balance}
+.terminal {margin:0 auto; width:min(100% - 32px,1020px); padding:clamp(12px,2svh,22px) 0 4px; font-size:14px; color:var(--sub)}
+.terminal p {margin:0 0 12px; font-size:16px; font-weight:700; letter-spacing:-.025em; color:var(--ink)}
+.terminal nav {margin-top:12px}
 .terminal a {padding:8px; color:var(--ink)}
 .command {display:flex; width:fit-content; max-width:100%; align-items:center; gap:12px; border:1px solid var(--line); border-radius:10px; padding:11px 14px; background:color-mix(in srgb,var(--ink) 4%,var(--bg)); color:var(--ink); text-align:left}
-.terminal .command {margin:auto}
+.terminal .command {margin:auto; background:color-mix(in srgb,white 76%,transparent); border-color:color-mix(in srgb,var(--ink) 20%,transparent)}
+.dark .terminal .command {background:#171b1d}
 .command:hover {text-decoration:none; border-color:var(--ink)}
 .command:before {content:'$'; color:#b53a09; font:bold 15px var(--mono)}
 .dark .command:before {color:var(--pop)}
 .command code {font:14px/1.55 var(--mono); overflow-wrap:anywhere; min-width:0}
 .command span {margin-left:auto; font:600 12px var(--sans); text-align:right; min-width:42px; color:var(--sub)}
 @media(max-height:880px) {
-  .page main {padding-block:10px 20px}
+  .page main {padding-top:10px}
   .mascot {width:clamp(118px,18svh,158px); margin-bottom:14px}
   .actions {margin-top:20px}
   .tools {margin-top:6px}
-  .terminal {margin-top:0}
 }
 @media(max-width:540px) {
   .command {padding:10px; gap:7px}
